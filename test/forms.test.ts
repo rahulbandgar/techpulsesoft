@@ -37,13 +37,13 @@ async function call(request: Request) {
   return response;
 }
 
-async function post(path: string, fields: Record<string, string | File>, headers: Record<string, string> = {}) {
+async function post(path: string, fields: Record<string, string | File>, headers: Record<string, string> = {}, site = SITE) {
   const form = new FormData();
   for (const [k, v] of Object.entries(fields)) form.set(k, v as string);
   const encoded = new Response(form);
   const body = await encoded.arrayBuffer();
   return call(
-    new Request(SITE + path, {
+    new Request(site + path, {
       method: "POST",
       body,
       headers: {
@@ -86,7 +86,7 @@ describe("contact form", () => {
     expect(await keys("inquiries/")).toHaveLength(1);
     expect(emails).toHaveLength(1);
     expect(emails[0]).toMatchObject({
-      to: ["hello@techpulsesoft.com"],
+      to: ["owner@example.com"],
       reply_to: "asha@example.com",
       subject: "New inquiry from Asha Rao",
     });
@@ -148,6 +148,12 @@ describe("resume upload", () => {
     expect(await response.text()).toMatch(/^%PDF-1.7/);
   });
 
+  it("builds the resume link from the address the form was used on", async () => {
+    const site = "https://techpulsesoft.example.workers.dev";
+    expect((await post("/api/careers", application(), { Origin: site }, site)).status).toBe(200);
+    expect(emails[0].text).toContain(`${site}/api/resumes/`);
+  });
+
   it("accepts a DOCX and a PDF of exactly 5 MB", async () => {
     const docx = new File(["PK\x03\x04....word/document.xml...."], "cv.docx");
     expect((await post("/api/careers", { ...application(), resume: docx })).status).toBe(200);
@@ -179,10 +185,10 @@ describe("resume upload", () => {
   it("refuses links that are unsigned, altered or expired", async () => {
     await post("/api/careers", application());
     const file = (await keys("resumes/"))[0]!.slice("resumes/".length);
-    const good = await resumeLink(env, file);
+    const good = await resumeLink(env, SITE, file);
     const extended = new URL(good);
     extended.searchParams.set("expires", String(Number(extended.searchParams.get("expires")) + 60));
-    const expired = await resumeLink(env, file, Date.now() - 8 * 24 * 60 * 60 * 1000);
+    const expired = await resumeLink(env, SITE, file, Date.now() - 8 * 24 * 60 * 60 * 1000);
     for (const url of [`${SITE}/api/resumes/${file}`, extended.toString(), expired]) {
       expect((await call(new Request(url))).status).toBe(403);
     }

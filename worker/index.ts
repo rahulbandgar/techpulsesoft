@@ -35,7 +35,7 @@ async function handleForm(
   if (request.method !== "POST") return fail(405, "Method not allowed.", undefined, { Allow: "POST" });
   const origin = request.headers.get("Origin");
   if (origin && origin !== new URL(request.url).origin) return fail(403, "This form can only be sent from our website.");
-  if (!env.TURNSTILE_SECRET_KEY || !env.RESEND_API_KEY || !env.LINK_SIGNING_KEY) {
+  if (!env.TURNSTILE_SECRET_KEY || !env.RESEND_API_KEY || !env.LINK_SIGNING_KEY || !env.NOTIFY_TO) {
     console.error("A required secret is not set");
     return fail(503, "This form is not available right now. Please email us.");
   }
@@ -60,7 +60,13 @@ async function handleForm(
   if (form.get(TRAP_FIELD)) return Response.json({ ok: true });
 
   const { values, errors } = readFields(form, kind === "inquiry" ? CONTACT_FIELDS : APPLICATION_FIELDS);
-  const submission: Submission = { id: crypto.randomUUID(), kind, receivedAt: new Date().toISOString(), values };
+  const submission: Submission = {
+    id: crypto.randomUUID(),
+    kind,
+    receivedAt: new Date().toISOString(),
+    siteUrl: new URL(request.url).origin,
+    values,
+  };
 
   let upload: { bytes: ArrayBuffer; contentType: string } | undefined;
   if (kind === "application") {
