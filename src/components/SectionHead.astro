@@ -1,0 +1,9 @@
+---
+interface Props { kicker: string; title: string; text?: string }
+const { kicker, title, text } = Astro.props;
+---
+<div class="mx-auto mb-12 max-w-3xl text-center">
+  <p class="kicker">{kicker}</p>
+  <h2 class="h2">{title}</h2>
+  {text && <p class="mt-4 text-lg text-muted">{text}</p>}
+</div>

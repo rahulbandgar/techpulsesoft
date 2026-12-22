@@ -1,0 +1,29 @@
+---
+import type { FieldRule } from "../../shared/forms";
+interface Props {
+  form: string;
+  name: string;
+  rule: FieldRule;
+  type?: "text" | "email" | "tel" | "url";
+  autocomplete?: string;
+  rows?: number;
+  placeholder?: string;
+}
+const { form, name, rule, type = "text", autocomplete, rows, placeholder } = Astro.props;
+const id = `${form}-${name}`;
+const shared = { id, name, required: rule.required, "aria-describedby": `${id}-error` };
+---
+<div class="field">
+  <label for={id}>{rule.label}{!rule.required && <span class="font-normal text-muted"> (optional)</span>}</label>
+  {rule.options ? (
+    <select {...shared}>
+      <option value="">Choose one</option>
+      {rule.options.map((option) => <option>{option}</option>)}
+    </select>
+  ) : rows ? (
+    <textarea {...shared} rows={rows} maxlength={rule.max} />
+  ) : (
+    <input {...shared} type={type} maxlength={rule.max} autocomplete={autocomplete} placeholder={placeholder} />
+  )}
+  <p class="field-error" id={`${id}-error`} data-error-for={name}></p>
+</div>

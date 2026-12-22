@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "techpulsesoft-site",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-08-15",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "r2_buckets": [{ "binding": "SUBMISSIONS", "bucket_name": "techpulsesoft-submissions" }],
+  // Retries notification emails that failed to send.
+  "triggers": { "crons": ["17 * * * *"] },
+  "vars": {
+    "SITE_URL": "https://techpulsesoft.com",
+    "NOTIFY_TO": "hello@techpulsesoft.com",
+    "NOTIFY_FROM": "TechPulseSoft Website <website@techpulsesoft.com>"
+  },
+  "observability": { "enabled": true }
+  // Secrets, set with `wrangler secret put`: TURNSTILE_SECRET_KEY, RESEND_API_KEY, LINK_SIGNING_KEY
+}

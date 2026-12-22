@@ -1,0 +1,41 @@
+---
+import { APPLICATION_FIELDS as F } from "../../shared/forms";
+import Field from "./Field.astro";
+import FormFooter from "./FormFooter.astro";
+---
+<form id="careers-form" action="/api/careers" method="post" enctype="multipart/form-data" data-done="careers-done" class="panel relative grid gap-4 p-6 sm:p-8">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Field form="careers" name="name" rule={F.name} autocomplete="name" />
+    <Field form="careers" name="email" rule={F.email} type="email" autocomplete="email" />
+    <Field form="careers" name="phone" rule={F.phone} type="tel" autocomplete="tel" />
+    <Field form="careers" name="role" rule={F.role} />
+  </div>
+  <Field form="careers" name="linkedin" rule={F.linkedin} type="url" placeholder="https://" />
+  <div class="field">
+    <label for="careers-resume">Resume</label>
+    <input
+      id="careers-resume" name="resume" type="file" required accept=".pdf,.docx"
+      aria-describedby="careers-resume-help careers-resume-error"
+      class="border-dashed file:mr-4 file:cursor-pointer file:rounded-full file:border-0 file:bg-brand/12 file:px-4 file:py-2 file:font-semibold file:text-link"
+    />
+    <p id="careers-resume-help" class="font-normal text-muted">PDF or DOCX, up to 5 MB.</p>
+    <p class="field-error" id="careers-resume-error" data-error-for="resume"></p>
+  </div>
+  <Field form="careers" name="note" rule={F.note} rows={4} />
+  <div class="field">
+    <label class="flex items-start gap-3 font-normal">
+      <input type="checkbox" name="consent" value="yes" required class="mt-0.5 size-5 shrink-0 accent-brand" aria-describedby="careers-consent-error" />
+      <span>I agree that TechPulseSoft may store my resume and details for up to 6 months to consider me for a role, as described in the <a class="text-link underline" href="/privacy/">Privacy Policy</a>.</span>
+    </label>
+    <p class="field-error" id="careers-consent-error" data-error-for="consent"></p>
+  </div>
+  <FormFooter button="Send Resume" />
+</form>
+<div id="careers-done" tabindex="-1" hidden class="panel p-8">
+  <h2 class="mb-2 text-2xl">Thank you. We have your resume.</h2>
+  <p class="text-muted">We will contact you if a role fits your experience.</p>
+</div>
+<script>
+  import { wireForm } from "../scripts/submit-form";
+  wireForm(document.querySelector<HTMLFormElement>("#careers-form")!);
+</script>

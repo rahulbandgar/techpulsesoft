@@ -1,0 +1,27 @@
+---
+import CareersForm from "../components/CareersForm.astro";
+import Icon from "../components/Icon.astro";
+import Base from "../layouts/Base.astro";
+const steps = [
+  "Your resume goes to private storage and is never shown publicly.",
+  "We read it and compare it with the roles we are hiring for.",
+  "If there is a fit, we contact you by email or phone.",
+  "We delete it after 6 months, or sooner if you ask us to.",
+];
+---
+<Base title="Careers at TechPulseSoft" description="Send TechPulseSoft your resume for software engineering, AI, blockchain, cloud and consulting roles.">
+  <section class="section">
+    <div class="wrap grid items-start gap-12 lg:grid-cols-[.9fr_1.1fr]">
+      <div>
+        <p class="kicker">Careers</p>
+        <h1 class="text-4xl md:text-5xl">Build Software <span class="headline">That Matters</span></h1>
+        <p class="mt-5 text-lg text-muted">We work on enterprise platforms, AI products, blockchain systems and cloud infrastructure. Tell us what you do best and attach your resume.</p>
+        <h2 class="mt-10 mb-5 text-xl">What happens next</h2>
+        <ul class="space-y-4 text-muted">
+          {steps.map((step) => <li class="flex gap-3"><Icon name="check" class="mt-1 size-5 shrink-0 text-link" />{step}</li>)}
+        </ul>
+      </div>
+      <div><CareersForm /></div>
+    </div>
+  </section>
+</Base>

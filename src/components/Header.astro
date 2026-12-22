@@ -1,0 +1,56 @@
+---
+import { NAV } from "../data/site";
+import Brand from "./Brand.astro";
+import Icon from "./Icon.astro";
+---
+<header class="sticky top-0 z-50 border-b border-line bg-page/85 backdrop-blur-md">
+  <nav class="wrap flex h-18 items-center justify-between gap-5" aria-label="Main">
+    <a href="/" aria-label="TechPulseSoft home"><Brand /></a>
+    <ul
+      id="nav-links"
+      class="absolute inset-x-0 top-full hidden border-b border-line bg-page px-6 py-3 shadow-card data-open:block lg:static lg:flex lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none"
+    >
+      {NAV.map(({ label, href }) => (
+        <li><a class="block py-3 font-medium text-muted transition hover:text-ink lg:py-2 lg:text-[0.95rem]" href={href}>{label}</a></li>
+      ))}
+    </ul>
+    <div class="flex items-center gap-3">
+      <button id="theme-toggle" type="button" class="grid size-11 cursor-pointer place-items-center rounded-xl border border-line hover:text-link" aria-label="Switch between light and dark">
+        <Icon name="sun" class="size-5 dark:hidden" />
+        <Icon name="moon" class="hidden size-5 dark:block" />
+      </button>
+      <a href="/#contact" class="btn btn-primary hidden min-h-11 px-5 py-2 text-[0.95rem] sm:inline-flex lg:hidden xl:inline-flex">Free Consultation</a>
+      <button id="menu-toggle" type="button" class="grid size-11 cursor-pointer place-items-center rounded-xl border border-line lg:hidden" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+        <Icon name="menu" class="size-5" />
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const root = document.documentElement;
+  document.getElementById("theme-toggle")!.addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem("tps-theme", next);
+    } catch {
+      // Storage can be blocked. The choice then lasts for this page only.
+    }
+  });
+
+  const toggle = document.getElementById("menu-toggle")!;
+  const links = document.getElementById("nav-links")!;
+  const setMenu = (open: boolean) => {
+    links.toggleAttribute("data-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  toggle.addEventListener("click", () => setMenu(!links.hasAttribute("data-open")));
+  links.addEventListener("click", (e) => (e.target as Element).closest("a") && setMenu(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && links.hasAttribute("data-open")) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+</script>

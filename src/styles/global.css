@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", sans-serif;
+  --color-navy: #0b1f33;
+  --color-brand: #2b6bff;
+  --color-page: var(--page);
+  --color-band: var(--band);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-link: var(--link);
+  --shadow-card: 0 10px 40px var(--shade);
+}
+
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --band: #f5f8fc;
+  --surface: #ffffff;
+  --ink: #0b1f33;
+  --muted: #53657a;
+  --line: #e1e9f2;
+  --link: #1f5cf0;
+  --field-line: #8496aa;
+  --error: #b42318;
+  --shade: rgb(11 31 51 / 0.08);
+  --headline: linear-gradient(120deg, #2b6bff, #008fd6);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #07111d;
+  --band: #0b1b2c;
+  --surface: #0f2238;
+  --ink: #eaf1f9;
+  --muted: #a5b7ca;
+  --line: #1c3450;
+  --link: #7aa5ff;
+  --field-line: #5f7c9b;
+  --error: #ff9c92;
+  --shade: rgb(0 0 0 / 0.4);
+  --headline: linear-gradient(120deg, #6b98ff, #00c2ff);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  body { @apply bg-page text-ink font-sans leading-relaxed antialiased; }
+  h1, h2, h3 { @apply font-display font-extrabold leading-[1.15] tracking-tight text-balance; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1180px] px-6; }
+  .section { @apply py-16 md:py-24; }
+  .kicker { @apply mb-3 text-sm font-bold text-link; }
+  .h2 { @apply text-3xl md:text-[2.6rem]; }
+  .headline { background: var(--headline); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .panel { @apply rounded-2xl border border-line bg-surface shadow-card; }
+  .btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full px-7 py-3 font-semibold transition duration-200; }
+  .btn-primary { @apply text-white shadow-lg shadow-brand/30 hover:-translate-y-0.5; background: linear-gradient(120deg, #1f5cf0, #0074c4); }
+  .btn-ghost { @apply border border-field text-ink hover:border-link hover:text-link; }
+  .field { @apply grid content-start gap-1.5 text-sm font-semibold; }
+  .field :is(input:not([type="checkbox"]), select, textarea) {
+    @apply w-full min-w-0 rounded-xl border bg-page px-3.5 py-3 text-base font-normal text-ink;
+    border-color: var(--field-line);
+  }
+  .field [aria-invalid="true"] { border-color: var(--error) !important; }
+  .field-error { @apply text-sm font-medium; color: var(--error); }
+  .field-error:empty { display: none; }
+  .prose-page h2 { @apply mt-10 mb-3 text-2xl; }
+  .prose-page p, .prose-page ul { @apply mb-4 text-muted; }
+  .prose-page ul { @apply list-disc space-y-2 pl-6; }
+  .prose-page a { @apply text-link underline underline-offset-4; }
+}
+
+@utility border-field { border-color: var(--field-line); }
+
+.pulse-line { stroke-dasharray: 1; stroke-dashoffset: 0; animation: pulse-draw 2.4s ease-out; }
+@keyframes pulse-draw { from { stroke-dashoffset: 1; } }

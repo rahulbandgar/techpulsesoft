@@ -1,0 +1,24 @@
+---
+import { SITE } from "../data/site";
+import Brand from "./Brand.astro";
+const groups = [
+  { title: "Company", links: [["About", "/#about"], ["Services", "/#services"], ["Technologies", "/#tech"], ["Careers", "/careers/"]] },
+  { title: "Legal", links: [["Privacy Policy", "/privacy/"], ["Terms", "/terms/"]] },
+  { title: "Connect", links: [["Contact", "/#contact"], ["LinkedIn", SITE.linkedin], ["GitHub", SITE.github]] },
+];
+---
+<footer class="bg-navy pt-16 pb-8 text-[#c4d2e0] dark:bg-[#050d16]">
+  <div class="wrap grid gap-10 sm:grid-cols-3 lg:grid-cols-[1.8fr_1fr_1fr_1fr]">
+    <div class="text-white sm:col-span-3 lg:col-span-1">
+      <Brand />
+      <p class="mt-3 max-w-xs text-[#c4d2e0]">Building intelligent software that powers digital transformation.</p>
+    </div>
+    {groups.map(({ title, links }) => (
+      <div>
+        <h2 class="mb-3 text-base text-white">{title}</h2>
+        <ul>{links.map(([label, href]) => <li><a class="inline-block py-1.5 hover:text-white" href={href}>{label}</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <p class="wrap mt-10 text-sm text-[#9fb2c6]">© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
+</footer>
