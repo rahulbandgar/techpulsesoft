@@ -10,6 +10,7 @@ export default defineConfig({
           TURNSTILE_SECRET_KEY: "test-turnstile",
           RESEND_API_KEY: "test-resend",
           LINK_SIGNING_KEY: "test-signing-key",
+          NOTIFY_TO: "owner@example.com",
         },
       },
     }),

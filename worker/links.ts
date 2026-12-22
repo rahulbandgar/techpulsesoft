@@ -14,11 +14,11 @@ function importKey(env: Env, usage: "sign" | "verify") {
 }
 
 /** A download link for one resume that stops working after 7 days. */
-export async function resumeLink(env: Env, file: string, now = Date.now()): Promise<string> {
+export async function resumeLink(env: Env, siteUrl: string, file: string, now = Date.now()): Promise<string> {
   const expires = Math.floor(now / 1000) + LINK_LIFETIME_SECONDS;
   const mac = await crypto.subtle.sign("HMAC", await importKey(env, "sign"), encoder.encode(`${file}:${expires}`));
   const signature = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  const url = new URL(`/api/resumes/${file}`, env.SITE_URL);
+  const url = new URL(`/api/resumes/${file}`, siteUrl);
   url.searchParams.set("expires", String(expires));
   url.searchParams.set("signature", signature);
   return url.toString();

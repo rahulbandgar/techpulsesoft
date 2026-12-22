@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "techpulsesoft-site",
+  "name": "techpulsesoft",
   "main": "worker/index.ts",
   "compatibility_date": "2026-08-15",
   "assets": {
@@ -12,10 +12,10 @@
   // Retries notification emails that failed to send.
   "triggers": { "crons": ["17 * * * *"] },
   "vars": {
-    "SITE_URL": "https://techpulsesoft.com",
-    "NOTIFY_TO": "hello@techpulsesoft.com",
-    "NOTIFY_FROM": "TechPulseSoft Website <website@techpulsesoft.com>"
+    // Resend's test sender. It delivers only to the Resend account's own address.
+    // After verifying the domain in Resend, use "TechPulseSoft Website <website@techpulsesoft.com>".
+    "NOTIFY_FROM": "TechPulseSoft Website <onboarding@resend.dev>"
   },
   "observability": { "enabled": true }
-  // Secrets, set with `wrangler secret put`: TURNSTILE_SECRET_KEY, RESEND_API_KEY, LINK_SIGNING_KEY
+  // Secrets, set in the Cloudflare dashboard: TURNSTILE_SECRET_KEY, RESEND_API_KEY, LINK_SIGNING_KEY, NOTIFY_TO
 }

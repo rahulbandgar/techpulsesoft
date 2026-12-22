@@ -6,6 +6,8 @@ export interface Submission {
   id: string;
   kind: "inquiry" | "application";
   receivedAt: string;
+  /** The address the form was sent from, so resume links work on test addresses too. */
+  siteUrl: string;
   values: Record<string, string>;
   resume?: { file: string; originalName: string };
 }
@@ -50,7 +52,7 @@ async function sendEmail(env: Env, s: Submission): Promise<void> {
     lines.push(
       "",
       `Resume (${s.resume.originalName}), link works for 7 days:`,
-      await resumeLink(env, s.resume.file),
+      await resumeLink(env, s.siteUrl, s.resume.file),
       "This file has not been scanned for viruses.",
     );
   }
