@@ -1,0 +1,31 @@
+---
+import { SITE } from "../data/site";
+import Base from "../layouts/Base.astro";
+---
+<Base title="Privacy Policy | TechPulseSoft" description="What TechPulseSoft collects through this website, why, and how long we keep it.">
+  <article class="wrap section prose-page max-w-[800px]">
+    <h1 class="mb-3 text-4xl md:text-5xl">Privacy Policy</h1>
+    <p>Last updated: December 22, 2026</p>
+    <p>This policy explains what TechPulseSoft collects through this website, why we collect it and what you can ask us to do with it.</p>
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>Inquiries:</strong> your name, email address and message, and your company, phone, country, project type and budget if you give them.</li>
+      <li><strong>Job applications:</strong> your name, email address, role of interest and resume, and your phone, LinkedIn link and note if you give them.</li>
+      <li><strong>Technical data:</strong> our hosting and spam-check provider processes data such as your IP address and browser details to deliver the site and block abuse.</li>
+    </ul>
+    <h2>How we use it</h2>
+    <p>We use inquiries to answer you and discuss your project. We use applications to consider you for a role. We do not sell your information or use it for advertising.</p>
+    <h2>Who processes it for us</h2>
+    <ul>
+      <li>Cloudflare hosts this website, stores submissions and runs the spam check on our forms.</li>
+      <li>Resend delivers the email that tells us about your submission.</li>
+    </ul>
+    <p>These companies may process data in countries other than yours.</p>
+    <h2>How long we keep it</h2>
+    <p>We delete resumes and application details from our website storage after 6 months. We keep inquiries for as long as we need them to answer you and to keep business records.</p>
+    <h2>Your choices</h2>
+    <p>You can ask for a copy of your information, or ask us to correct or delete it. Write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <h2>Storage in your browser</h2>
+    <p>If you switch between light and dark mode, your browser remembers the choice on your device. We do not use advertising or analytics cookies.</p>
+  </article>
+</Base>

@@ -1,0 +1,27 @@
+---
+import { CONTACT_FIELDS as F } from "../../shared/forms";
+import Field from "./Field.astro";
+import FormFooter from "./FormFooter.astro";
+---
+<form id="contact-form" action="/api/contact" method="post" data-done="contact-done" class="panel relative grid gap-4 p-6 sm:p-8">
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Field form="contact" name="name" rule={F.name} autocomplete="name" />
+    <Field form="contact" name="company" rule={F.company} autocomplete="organization" />
+    <Field form="contact" name="email" rule={F.email} type="email" autocomplete="email" />
+    <Field form="contact" name="phone" rule={F.phone} type="tel" autocomplete="tel" />
+    <Field form="contact" name="country" rule={F.country} autocomplete="country-name" />
+    <Field form="contact" name="project_type" rule={F.project_type} />
+  </div>
+  <Field form="contact" name="budget" rule={F.budget} />
+  <Field form="contact" name="message" rule={F.message} rows={5} />
+  <FormFooter button="Send Inquiry" />
+  <p class="text-center text-sm text-muted">We use your details only to answer you. See our <a class="text-link underline" href="/privacy/">Privacy Policy</a>.</p>
+</form>
+<div id="contact-done" tabindex="-1" hidden class="panel p-8">
+  <h3 class="mb-2 text-2xl">Thank you. Your inquiry has been sent.</h3>
+  <p class="text-muted">We will reply by email within one business day.</p>
+</div>
+<script>
+  import { wireForm } from "../scripts/submit-form";
+  wireForm(document.querySelector<HTMLFormElement>("#contact-form")!);
+</script>

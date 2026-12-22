@@ -1,0 +1,13 @@
+---
+import { TRAP_FIELD } from "../../shared/forms";
+interface Props { button: string }
+// Cloudflare's public "always passes" key keeps local development working.
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA";
+---
+<div class="absolute -left-[9999px]" aria-hidden="true">
+  <label>Leave this empty <input type="text" name={TRAP_FIELD} tabindex="-1" autocomplete="off" /></label>
+</div>
+<div class="cf-turnstile" data-sitekey={siteKey} data-size="flexible"></div>
+<button type="submit" class="btn btn-primary w-full disabled:cursor-wait disabled:opacity-70">{Astro.props.button}</button>
+<p data-status role="status" class="text-center font-medium empty:hidden"></p>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

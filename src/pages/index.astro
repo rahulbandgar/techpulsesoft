@@ -1,0 +1,164 @@
+---
+import ContactForm from "../components/ContactForm.astro";
+import Icon from "../components/Icon.astro";
+import SectionHead from "../components/SectionHead.astro";
+import { ABOUT_POINTS, FAQ, INDUSTRIES, PROCESS, PROJECTS, REASONS, SERVICES, SITE, TECHNOLOGIES } from "../data/site";
+import Base from "../layouts/Base.astro";
+---
+<Base
+  title="TechPulseSoft: Enterprise Software, AI, Blockchain & Cloud Consulting"
+  description="TechPulseSoft is an enterprise software development and technology consulting company building secure, scalable products with cloud, AI, blockchain and modern enterprise architecture."
+>
+  <section class="relative isolate overflow-hidden pt-20 pb-0 text-center md:pt-28">
+    <div class="absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute -top-32 -left-24 size-[30rem] rounded-full bg-brand/45 blur-[90px] dark:bg-brand/35"></div>
+      <div class="absolute -right-20 -bottom-24 size-[28rem] rounded-full bg-[#00c2ff]/40 blur-[90px] dark:bg-[#00c2ff]/25"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(var(--line)_1px,transparent_1px),linear-gradient(90deg,var(--line)_1px,transparent_1px)] mask-[radial-gradient(ellipse_70%_60%_at_50%_30%,#000,transparent)] bg-size-[48px_48px] opacity-60"></div>
+    </div>
+    <div class="wrap">
+      <p class="mb-6 inline-block rounded-full border border-brand/25 bg-page/70 px-4 py-1.5 text-sm font-semibold text-link">Enterprise Software · AI · Blockchain · Cloud</p>
+      <h1 class="mx-auto max-w-4xl text-[2.35rem] md:text-6xl">Building Intelligent Software That Powers <span class="headline">Digital Transformation</span></h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-muted md:text-xl">We help startups, enterprises and financial institutions design, build and scale secure software products using modern cloud technologies, AI, blockchain and enterprise architecture.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-4">
+        <a href="#contact" class="btn btn-primary">Schedule Free Consultation</a>
+        <a href="#services" class="btn btn-ghost bg-page/70">View Services</a>
+      </div>
+    </div>
+    <svg class="mt-8 h-32 w-full md:h-44" viewBox="0 0 1200 160" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+      <defs><linearGradient id="pulse" x1="0" x2="1200" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#2b6bff" stop-opacity="0" /><stop offset=".3" stop-color="#2b6bff" /><stop offset=".7" stop-color="#00a6e6" /><stop offset="1" stop-color="#00c2ff" stop-opacity="0" /></linearGradient></defs>
+      <path class="pulse-line" pathLength="1" d="M0 90H470L500 90 525 60 550 120 590 15 625 145 655 70 675 90H1200" stroke="url(#pulse)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </section>
+
+  <section id="about" class="section">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
+      <div>
+        <p class="kicker">About us</p>
+        <h2 class="h2 mb-5">Engineering Excellence. <span class="headline">Business Impact.</span></h2>
+        <div class="space-y-4 text-lg text-muted">
+          <p>TechPulseSoft is a technology consulting and software engineering company helping organizations transform ideas into scalable digital products.</p>
+          <p>We specialize in enterprise software development, cloud-native applications, AI-powered solutions, blockchain platforms and technology consulting.</p>
+          <p>Our mission is to build software that creates measurable business value while maintaining the highest standards of security, performance and reliability.</p>
+        </div>
+      </div>
+      <ul class="grid gap-4">
+        {ABOUT_POINTS.map(({ title, text }) => <li class="panel px-6 py-5"><h3 class="mb-1 text-lg">{title}</h3><p class="text-muted">{text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="services" class="section bg-band">
+    <div class="wrap">
+      <SectionHead kicker="What we do" title="Services Engineered for Scale" text="End-to-end product engineering across the modern enterprise technology stack." />
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {SERVICES.map(({ icon, title, items }) => (
+          <article class="panel p-7 transition duration-300 hover:-translate-y-1.5 hover:border-brand/50">
+            <div class="mb-5 grid size-14 place-items-center rounded-2xl bg-brand/12 text-link"><Icon name={icon} class="size-7" /></div>
+            <h3 class="mb-4 text-xl">{title}</h3>
+            <ul class="space-y-2 text-muted">
+              {items.map((item) => <li class="flex gap-2.5"><Icon name="check" class="mt-1 size-4 shrink-0 text-link" />{item}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="section">
+    <div class="wrap">
+      <SectionHead kicker="Why TechPulseSoft" title="A Technology Partner You Can Build On" />
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {REASONS.map((reason) => <li class="panel flex items-center gap-3 p-5 font-semibold"><Icon name="check" class="size-5 shrink-0 text-link" />{reason}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="tech" class="section bg-band">
+    <div class="wrap">
+      <SectionHead kicker="Technology stack" title="Proven Tools. Modern Foundations." />
+      <ul class="mx-auto flex max-w-5xl flex-wrap justify-center gap-3">
+        {TECHNOLOGIES.map((name) => <li class="rounded-full border border-line bg-surface px-5 py-2.5 font-semibold shadow-card">{name}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="industries" class="section">
+    <div class="wrap">
+      <SectionHead kicker="Industries" title="Domain Depth Across Sectors" />
+      <ul class="mx-auto flex max-w-4xl flex-wrap justify-center gap-3">
+        {INDUSTRIES.map((name) => <li class="rounded-full border border-brand/30 bg-brand/8 px-5 py-2.5 font-semibold">{name}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section id="process" class="section bg-band">
+    <div class="wrap">
+      <SectionHead kicker="How we work" title="A Delivery Process Built for Certainty" />
+      <ol class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {PROCESS.map(({ title, text }, i) => (
+          <li class="flex gap-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-full bg-[linear-gradient(120deg,#1f5cf0,#0074c4)] font-display font-extrabold text-white" aria-hidden="true">{i + 1}</span>
+            <div><h3 class="mt-2 mb-1.5 text-lg">{title}</h3><p class="text-muted">{text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="wrap">
+      <SectionHead kicker="Featured work" title="Products That Move Businesses Forward" />
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {PROJECTS.map(({ tag, title, text }) => (
+          <article class="panel p-6">
+            <p class="mb-4 inline-block rounded-full bg-brand/12 px-3 py-1 text-sm font-semibold text-link">{tag}</p>
+            <h3 class="mb-2 text-lg">{title}</h3>
+            <p class="text-muted">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section bg-band">
+    <div class="wrap max-w-[860px]">
+      <SectionHead kicker="FAQ" title="Questions, Answered" />
+      <div class="grid gap-4">
+        {FAQ.map(({ q, a }) => (
+          <details class="panel group px-6">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold [&::-webkit-details-marker]:hidden">
+              {q}<span class="text-2xl leading-none font-normal text-link transition group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-5 text-muted">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section pb-0 md:pb-0">
+    <div class="wrap">
+      <div class="rounded-[1.75rem] bg-navy bg-[radial-gradient(circle_at_20%_0%,rgb(43_107_255/.45),transparent_50%),radial-gradient(circle_at_80%_100%,rgb(0_194_255/.35),transparent_50%)] px-6 py-14 text-center text-white md:py-20">
+        <h2 class="h2">Ready to Build Your Next Software Product?</h2>
+        <p class="mt-4 mb-8 text-lg text-[#c9d6e4]">Let's turn your vision into a secure, scalable digital product.</p>
+        <a href="#contact" class="btn btn-primary">Book Free Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="wrap grid items-start gap-12 lg:grid-cols-[.9fr_1.1fr]">
+      <div>
+        <p class="kicker">Contact us</p>
+        <h2 class="h2">Let's Talk</h2>
+        <p class="mt-4 text-lg text-muted">Tell us about your project and we'll get back within one business day.</p>
+        <ul class="mt-7 space-y-4">
+          <li class="flex items-center gap-3"><Icon name="mail" class="size-5 shrink-0 text-link" /><a class="font-semibold hover:text-link" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li class="flex items-center gap-3"><Icon name="clock" class="size-5 shrink-0 text-link" />{SITE.hours}</li>
+        </ul>
+        <p class="mt-8 text-muted">Looking for a job? <a class="font-semibold text-link underline underline-offset-4" href="/careers/">Send us your resume</a>.</p>
+      </div>
+      <div><ContactForm /></div>
+    </div>
+  </section>
+</Base>
